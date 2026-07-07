@@ -1,0 +1,10 @@
+{
+  "name": "CopyCasa AI",
+  "short_name": "CopyCasa",
+  "description": "AI-powered real estate listing copy generator",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3b82f6",
+  "icons": []
+}

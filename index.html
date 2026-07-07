@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CopyCasa AI — Real Estate Description Generator</title>
+  <meta name="description" content="AI-powered real estate listing descriptions, social captions, and email blasts. 3 variations per property. MLS-ready. SEO-optimized.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #0a1628;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-light: #dbeafe;
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-lg: 0 10px 25px rgba(0,0,0,0.08);
+      --max-w: 1200px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0; border-bottom: 1px solid var(--border);
+    }
+    .logo { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 500; font-size: 0.9rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 24px; border-radius: var(--radius-sm);
+      font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer;
+      transition: all 0.2s; text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+    .btn-outline { background: transparent; color: var(--text); border: 2px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-lg { padding: 14px 32px; font-size: 1rem; }
+
+    /* Hero */
+    .hero {
+      text-align: center; padding: 80px 0 60px;
+      background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-light); color: var(--accent);
+      padding: 6px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .hero h1 { font-size: 3rem; font-weight: 800; letter-spacing: -1px; line-height: 1.15; margin-bottom: 16px; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { font-size: 1.15rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 32px; }
+    .hero-stats {
+      display: flex; justify-content: center; gap: 40px; margin-top: 48px;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat-num { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+    .hero-stat-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* Features */
+    .features { padding: 80px 0; }
+    .section-title { text-align: center; margin-bottom: 48px; }
+    .section-title h2 { font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; }
+    .section-title p { color: var(--text-muted); margin-top: 8px; }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+    }
+    .feature-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px; transition: all 0.2s;
+    }
+    .feature-card:hover { box-shadow: var(--shadow-lg); border-color: var(--accent); transform: translateY(-2px); }
+    .feature-icon { font-size: 2rem; margin-bottom: 12px; }
+    .feature-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+    .feature-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* Pricing */
+    .pricing { padding: 80px 0; background: var(--bg-alt); }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;
+      max-width: 700px; margin: 0 auto;
+    }
+    .pricing-card {
+      background: var(--bg); border: 2px solid var(--border); border-radius: var(--radius);
+      padding: 32px; text-align: center; transition: all 0.2s;
+    }
+    .pricing-card.featured {
+      border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow-lg);
+      position: relative;
+    }
+    .pricing-card.featured::before {
+      content: 'BEST VALUE'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: white; font-size: 0.7rem; font-weight: 700;
+      padding: 4px 14px; border-radius: 12px; letter-spacing: 0.5px;
+    }
+    .pricing-name { font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
+    .pricing-price { font-size: 3rem; font-weight: 800; letter-spacing: -1px; }
+    .pricing-price span { font-size: 1rem; font-weight: 400; color: var(--text-muted); }
+    .pricing-desc { color: var(--text-muted); font-size: 0.9rem; margin: 12px 0 20px; }
+    .pricing-features { list-style: none; margin-bottom: 24px; }
+    .pricing-features li { 
+      padding: 8px 0; font-size: 0.9rem; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+
+    /* Tool Section */
+    .tool-section { padding: 60px 0 80px; }
+    .tool-container {
+      max-width: 900px; margin: 0 auto;
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .tool-header {
+      background: var(--primary); color: white; padding: 24px 32px;
+    }
+    .tool-header h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+    .tool-header p { font-size: 0.85rem; opacity: 0.8; }
+    .tool-body { padding: 32px; }
+    .tool-locked {
+      text-align: center; padding: 60px 32px;
+    }
+    .tool-locked h3 { font-size: 1.5rem; margin-bottom: 12px; }
+    .tool-locked p { color: var(--text-muted); margin-bottom: 24px; max-width: 400px; margin-left: auto; margin-right: auto; }
+
+    /* Form */
+    .form-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    .form-group { margin-bottom: 4px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+      font-family: inherit; font-size: 0.9rem; transition: border-color 0.2s;
+      background: var(--bg);
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-group select { cursor: pointer; appearance: auto; }
+    .checkbox-grid {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px;
+    }
+    .checkbox-grid label {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border: 1.5px solid var(--border); border-radius: 20px;
+      font-size: 0.8rem; cursor: pointer; transition: all 0.2s;
+    }
+    .checkbox-grid input:checked + span { 
+      /* Style handled by label state below */
+    }
+    .checkbox-grid input:checked ~ span { color: var(--accent); }
+    .checkbox-grid label:has(input:checked) {
+      border-color: var(--accent); background: var(--accent-light);
+    }
+    .checkbox-grid input[type="checkbox"] { display: none; }
+
+    /* Results */
+    .results { display: none; margin-top: 24px; }
+    .results.visible { display: block; }
+    .result-tabs {
+      display: flex; gap: 4px; border-bottom: 2px solid var(--border); margin-bottom: 16px;
+    }
+    .result-tab {
+      padding: 10px 20px; border: none; background: none; cursor: pointer;
+      font-weight: 600; font-size: 0.85rem; color: var(--text-muted);
+      border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s;
+    }
+    .result-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .result-content { display: none; }
+    .result-content.active { display: block; }
+    .result-box {
+      background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 20px; margin-bottom: 16px; position: relative;
+    }
+    .result-box .copy-btn {
+      position: absolute; top: 12px; right: 12px;
+      padding: 6px 12px; font-size: 0.75rem; border-radius: 6px;
+      background: var(--bg); border: 1px solid var(--border); cursor: pointer;
+      font-weight: 600; transition: all 0.2s;
+    }
+    .result-box .copy-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+    .result-box pre {
+      white-space: pre-wrap; font-family: inherit; font-size: 0.9rem; line-height: 1.7;
+      color: var(--text);
+    }
+    .variation-label {
+      display: inline-block; background: var(--accent-light); color: var(--accent);
+      font-size: 0.7rem; font-weight: 700; padding: 2px 10px; border-radius: 10px;
+      margin-bottom: 8px; letter-spacing: 0.3px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center; padding: 40px 0;
+      border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem;
+    }
+
+    /* Loading */
+    .loading { display: none; text-align: center; padding: 40px; }
+    .loading.visible { display: block; }
+    .spinner {
+      width: 32px; height: 32px; border: 3px solid var(--border);
+      border-top-color: var(--accent); border-radius: 50%;
+      animation: spin 0.7s linear infinite; margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Paywall overlay */
+    .paywall-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      z-index: 100; align-items: center; justify-content: center;
+    }
+    .paywall-overlay.visible { display: flex; }
+    .paywall-modal {
+      background: var(--bg); border-radius: var(--radius); padding: 40px;
+      max-width: 460px; width: 90%; text-align: center;
+      animation: fadeIn 0.3s ease;
+    }
+    .paywall-modal h3 { font-size: 1.5rem; margin-bottom: 8px; }
+    .paywall-modal p { color: var(--text-muted); margin-bottom: 24px; }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--primary); color: white; padding: 12px 24px;
+      border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 500;
+      opacity: 0; transform: translateY(10px); transition: all 0.3s;
+      z-index: 200;
+    }
+    .toast.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .hero-stats { flex-direction: column; gap: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .nav-links a:not(.btn) { display: none; }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="container">
+    <div class="logo"><span>Copy</span>Casa</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#app" class="btn btn-primary">Try It Free →</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">🚀 AI-Powered Real Estate Copy</div>
+      <h1>Write Listings That <span>Sell</span> in Seconds</h1>
+      <p>Turn property features into MLS-ready descriptions, social captions, and email blasts — with 3 unique variations every time. No more writer's block. No more bland listings.</p>
+      <a href="#app" class="btn btn-primary btn-lg">Generate My First Listing →</a>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">3</div>
+          <div class="hero-stat-label">Unique Variations</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">30s</div>
+          <div class="hero-stat-label">Per Property</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">5</div>
+          <div class="hero-stat-label">Output Formats</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>Everything You Need to List Faster</h2>
+        <p>One tool. All the copy you need for every listing.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📝</div>
+          <h3>3 MLS-Ready Variations</h3>
+          <p>Get three distinct listing descriptions — luxury, lifestyle, or feature-focused. Pick the one that fits the property.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Social Captions Included</h3>
+          <p>Instagram, Facebook, TikTok — each variation comes with platform-optimized captions ready to post.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📧</div>
+          <h3>Email Blast Ready</h3>
+          <p>Pre-written emails for your buyer list with subject lines that get opened. Just paste and send.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>SEO Meta Descriptions</h3>
+          <p>Search-engine optimized meta descriptions for your listing pages — helps properties get found on Google.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <h3>Multiple Tones</h3>
+          <p>Luxury, modern, cozy, professional, investor-focused — match the tone to the property and audience.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Done in 30 Seconds</h3>
+          <p>Fill in the property details once and get everything you need. No toggling between tabs and templates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-title">
+        <h2>Simple Pricing</h2>
+        <p>No hidden fees. Cancel anytime.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-name">Starter</div>
+          <div class="pricing-price">$17 <span>/mo</span></div>
+          <div class="pricing-desc">For agents just getting started</div>
+          <ul class="pricing-features">
+            <li>✅ 10 listings/month</li>
+            <li>✅ 3 variations per listing</li>
+            <li>✅ MLS + social + email output</li>
+            <li>✅ 3 tone options</li>
+          </ul>
+          <a href="#app" class="btn btn-outline" style="width:100%;justify-content:center;">Get Started</a>
+        </div>
+        <div class="pricing-card featured">
+          <div class="pricing-name">Pro</div>
+          <div class="pricing-price">$29 <span>/mo</span></div>
+          <div class="pricing-desc">For serious agents who list daily</div>
+          <ul class="pricing-features">
+            <li>✅ Unlimited listings</li>
+            <li>✅ 3 variations per listing</li>
+            <li>✅ MLS + social + email output</li>
+            <li>✅ All tone options</li>
+            <li>✅ SEO meta descriptions</li>
+            <li>✅ Priority generation</li>
+          </ul>
+          <a href="#app" class="btn btn-primary" style="width:100%;justify-content:center;">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tool Section -->
+  <section class="tool-section" id="app">
+    <div class="container">
+      <div class="tool-container">
+        <div class="tool-header">
+          <h2>🏠 AI Property Description Generator</h2>
+          <p>Fill in the details and get MLS-ready copy in seconds.</p>
+        </div>
+        <div class="tool-body">
+          <!-- Free tier: 3 uses then paywall -->
+          <div id="toolForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Property Type</label>
+                <select id="propType">
+                  <option value="house">Single Family Home</option>
+                  <option value="condo">Condo / Apartment</option>
+                  <option value="townhouse">Townhouse</option>
+                  <option value="luxury">Luxury Estate</option>
+                  <option value="commercial">Commercial</option>
+                  <option value="land">Land / Lot</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Listing Type</label>
+                <select id="listingType">
+                  <option value="sale">For Sale</option>
+                  <option value="rent">For Rent / Lease</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Bedrooms</label>
+                <select id="beds">
+                  <option value="Studio">Studio</option>
+                  <option value="1">1</option>
+                  <option value="2" selected>2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6+</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Bathrooms</label>
+                <select id="baths">
+                  <option value="1">1</option>
+                  <option value="1.5">1.5</option>
+                  <option value="2" selected>2</option>
+                  <option value="2.5">2.5</option>
+                  <option value="3">3</option>
+                  <option value="3.5">3.5</option>
+                  <option value="4">4+</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Square Footage</label>
+                <input type="number" id="sqft" placeholder="e.g. 1800" min="200" value="1800">
+              </div>
+              <div class="form-group">
+                <label>Asking Price ($)</label>
+                <input type="number" id="price" placeholder="e.g. 450000" min="1000" value="450000">
+              </div>
+              <div class="form-group full">
+                <label>Location / Neighborhood</label>
+                <input type="text" id="location" placeholder="e.g. Downtown Austin, TX" value="Downtown Austin, TX">
+              </div>
+              <div class="form-group full">
+                <label>Key Features (select all that apply)</label>
+                <div class="checkbox-grid" id="featuresGrid">
+                  <label><input type="checkbox" value="Hardwood floors" checked> <span>Hardwood floors</span></label>
+                  <label><input type="checkbox" value="Granite countertops" checked> <span>Granite countertops</span></label>
+                  <label><input type="checkbox" value="Open floor plan" checked> <span>Open floor plan</span></label>
+                  <label><input type="checkbox" value="Stainless steel appliances" checked> <span>Stainless steel appliances</span></label>
+                  <label><input type="checkbox" value="Pool"> <span>Pool</span></label>
+                  <label><input type="checkbox" value="Mountain view"> <span>Mountain view</span></label>
+                  <label><input type="checkbox" value="Walk-in closets"> <span>Walk-in closets</span></label>
+                  <label><input type="checkbox" value="Updated kitchen"> <span>Updated kitchen</span></label>
+                  <label><input type="checkbox" value="New roof"> <span>New roof</span></label>
+                  <label><input type="checkbox" value="Smart home"> <span>Smart home</span></label>
+                  <label><input type="checkbox" value="Backyard"> <span>Backyard</span></label>
+                  <label><input type="checkbox" value="Garage"> <span>Garage</span></label>
+                  <label><input type="checkbox" value="Waterfront"> <span>Waterfront</span></label>
+                  <label><input type="checkbox" value="Gated community"> <span>Gated community</span></label>
+                  <label><input type="checkbox" value="Near schools"> <span>Near schools</span></label>
+                  <label><input type="checkbox" value="Downtown"> <span>Downtown</span></label>
+                </div>
+              </div>
+              <div class="form-group full">
+                <label>Selling Points (optional)</label>
+                <textarea id="sellingPoints" placeholder="Unique selling points: newly renovated, low HOA, great schools nearby, etc."></textarea>
+              </div>
+              <div class="form-group full">
+                <label>Tone / Style</label>
+                <select id="tone">
+                  <option value="luxury">Luxury — Premium, elegant, aspirational</option>
+                  <option value="modern">Modern — Clean, contemporary, design-focused</option>
+                  <option value="cozy" selected>Cozy & Warm — Inviting, homey, family-friendly</option>
+                  <option value="professional">Professional — Direct, fact-driven, straightforward</option>
+                  <option value="investor">Investor-Focused — ROI, cash flow, data-driven</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top: 24px; text-align: center;">
+              <button class="btn btn-primary btn-lg" onclick="generateCopy()" id="generateBtn">✨ Generate Listing Copy</button>
+            </div>
+          </div>
+
+          <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p style="color: var(--text-muted);">Crafting your listing copy...</p>
+          </div>
+
+          <div class="results" id="results">
+            <div class="result-tabs">
+              <button class="result-tab active" onclick="switchTab('mls')">MLS Descriptions</button>
+              <button class="result-tab" onclick="switchTab('social')">Social Captions</button>
+              <button class="result-tab" onclick="switchTab('email')">Email Blast</button>
+              <button class="result-tab" onclick="switchTab('seo')">SEO Meta</button>
+            </div>
+
+            <!-- MLS Tab -->
+            <div class="result-content active" id="tab-mls">
+              <div class="result-box">
+                <span class="variation-label">Variation A — Lifestyle Focus</span>
+                <button class="copy-btn" onclick="copyText('mlsA')">📋 Copy</button>
+                <pre id="mlsA"></pre>
+              </div>
+              <div class="result-box">
+                <span class="variation-label">Variation B — Feature Focus</span>
+                <button class="copy-btn" onclick="copyText('mlsB')">📋 Copy</button>
+                <pre id="mlsB"></pre>
+              </div>
+              <div class="result-box">
+                <span class="variation-label">Variation C — Short & Punchy</span>
+                <button class="copy-btn" onclick="copyText('mlsC')">📋 Copy</button>
+                <pre id="mlsC"></pre>
+              </div>
+            </div>
+
+            <!-- Social Tab -->
+            <div class="result-content" id="tab-social">
+              <div class="result-box">
+                <span class="variation-label">Instagram Caption</span>
+                <button class="copy-btn" onclick="copyText('socialIg')">📋 Copy</button>
+                <pre id="socialIg"></pre>
+              </div>
+              <div class="result-box">
+                <span class="variation-label">Facebook Post</span>
+                <button class="copy-btn" onclick="copyText('socialFb')">📋 Copy</button>
+                <pre id="socialFb"></pre>
+              </div>
+              <div class="result-box">
+                <span class="variation-label">TikTok Script</span>
+                <button class="copy-btn" onclick="copyText('socialTt')">📋 Copy</button>
+                <pre id="socialTt"></pre>
+              </div>
+            </div>
+
+            <!-- Email Tab -->
+            <div class="result-content" id="tab-email">
+              <div class="result-box">
+                <span class="variation-label">Subject Line</span>
+                <button class="copy-btn" onclick="copyText('emailSubject')">📋 Copy</button>
+                <pre id="emailSubject"></pre>
+              </div>
+              <div class="result-box">
+                <span class="variation-label">Email Body</span>
+                <button class="copy-btn" onclick="copyText('emailBody')">📋 Copy</button>
+                <pre id="emailBody"></pre>
+              </div>
+            </div>
+
+            <!-- SEO Tab -->
+            <div class="result-content" id="tab-seo">
+              <div class="result-box">
+                <span class="variation-label">Meta Description</span>
+                <button class="copy-btn" onclick="copyText('seoMeta')">📋 Copy</button>
+                <pre id="seoMeta"></pre>
+              </div>
+              <div class="result-box">
+                <span class="variation-label">Meta Title</span>
+                <button class="copy-btn" onclick="copyText('seoTitle')">📋 Copy</button>
+                <pre id="seoTitle"></pre>
+              </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 16px;">
+              <button class="btn btn-outline" onclick="document.getElementById('results').classList.remove('visible'); document.getElementById('toolForm').style.display = 'block';">← Generate Another</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paywall Overlay -->
+  <div class="paywall-overlay" id="paywall">
+    <div class="paywall-modal">
+      <div style="font-size: 3rem; margin-bottom: 16px;">🏠</div>
+      <h3>Free Trial Used Up!</h3>
+      <p>You've used your 3 free listings. Subscribe to keep generating unlimited property copy.</p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="#" class="btn btn-primary btn-lg" onclick="alert('🚀 Coming soon! For now, email me at mando@example.com to subscribe.'); return false;">Subscribe $17/mo →</a>
+        <button class="btn btn-outline btn-lg" onclick="document.getElementById('paywall').classList.remove('visible');">Maybe Later</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <!-- Footer -->
+  <footer class="container">
+    <p>© 2026 CopyCasa — AI Real Estate Copy. Built by Grogu. 🏠✨</p>
+  </footer>
+
+  <script>
+    // ===== Copy Generation Engine =====
+    const useCount = parseInt(localStorage.getItem('copycasa_uses') || '0');
+    const MAX_FREE = 3;
+
+    function formatPrice(price) {
+      return '$' + Number(price).toLocaleString();
+    }
+
+    function getSelectedFeatures() {
+      const checks = document.querySelectorAll('#featuresGrid input:checked');
+      return Array.from(checks).map(c => c.value);
+    }
+
+    function formatFeatures(features) {
+      if (features.length === 0) return '';
+      if (features.length === 1) return features[0];
+      return features.slice(0, -1).join(', ') + ' and ' + features.slice(-1);
+    }
+
+    // Tone configurations
+    const TONES = {
+      luxury: {
+        adj: ['exquisite', 'prestigious', 'sophisticated', 'elegant', 'meticulously crafted', 'breathtaking'],
+        verbs: ['boasts', 'offers', 'showcases', 'features', 'presents'],
+        vibe: 'luxury living, refined taste, elegant lifestyle',
+        closer: 'Schedule your private showing today and experience elevated living at its finest.'
+      },
+      modern: {
+        adj: ['sleek', 'contemporary', 'stylish', 'architectural', 'minimalist', 'design-forward'],
+        verbs: ['features', 'showcases', 'offers', 'highlights', 'delivers'],
+        vibe: 'modern design, clean lines, contemporary style',
+        closer: 'Come see this architectural gem — book your tour today.'
+      },
+      cozy: {
+        adj: ['charming', 'inviting', 'warm', 'lovely', 'welcoming', 'beautiful'],
+        verbs: ['offers', 'welcomes you with', 'invites you to enjoy', 'features', 'creates'],
+        vibe: 'comfort, warmth, home',
+        closer: 'This one won\'t last long — schedule a showing and fall in love.'
+      },
+      professional: {
+        adj: ['well-maintained', 'move-in ready', 'updated', 'well-appointed', 'turn-key', 'upgraded'],
+        verbs: ['offers', 'features', 'includes', 'provides', 'boasts'],
+        vibe: 'value, quality, convenience',
+        closer: 'Contact us today to schedule a private viewing.'
+      },
+      investor: {
+        adj: ['income-producing', 'high-appreciation', 'value-add', 'cash-flowing', 'below-market', 'high-yield'],
+        verbs: ['generates', 'delivers', 'offers', 'projects', 'yields'],
+        vibe: 'ROI, cap rates, appreciation potential',
+        closer: 'Run the numbers on this one — schedule a walkthrough today.'
+      }
+    };
+
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function titleCase(str) {
+      return str.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+    }
+
+    function generateCopy() {
+      // Check usage
+      if (useCount >= MAX_FREE) {
+        document.getElementById('paywall').classList.add('visible');
+        return;
+      }
+
+      const type = document.getElementById('propType').value;
+      const listingType = document.getElementById('listingType').value;
+      const beds = document.getElementById('beds').value;
+      const baths = document.getElementById('baths').value;
+      const sqft = document.getElementById('sqft').value;
+      const price = document.getElementById('price').value;
+      const location = document.getElementById('location').value;
+      const features = getSelectedFeatures();
+      const sellingPoints = document.getElementById('sellingPoints').value;
+      const tone = document.getElementById('tone').value;
+
+      // Validate
+      if (!location) { alert('Please enter a location.'); return; }
+
+      const cfg = TONES[tone];
+      const typeLabel = type === 'luxury' ? 'luxury estate' : type;
+      const bedLabel = beds === 'Studio' ? 'Studio' : `${beds} Bedroom`;
+      const bedFullLabel = beds === 'Studio' ? 'Studio' : `${beds} Bed`;
+      const listingVerb = listingType === 'sale' ? 'listed' : 'available for lease';
+      const listingAction = listingType === 'sale' ? 'for sale' : 'for rent';
+      const priceStr = formatPrice(price);
+      const featStr = formatFeatures(features);
+      const extras = sellingPoints ? ` ${sellingPoints}` : '';
+      const adj1 = pick(cfg.adj);
+      const adj2 = pick(cfg.adj);
+      const verb1 = pick(cfg.verbs);
+
+      // Increment usage
+      localStorage.setItem('copycasa_uses', String(useCount + 1));
+
+      // Build property descriptor
+      const propDesc = `${bedLabel} | ${baths} Bath | ${sqft} sqft`;
+
+      // === VARIATION A: Lifestyle Focus ===
+      const mlsA = `${adj1} ${titleCase(type)} in ${location}\n\n` +
+        `${titleCase(type)} ${listingAction} in ${location} — ${bedLabel}, ${baths} Bath${sqft ? `, ${sqft} sqft` : ''}.\n\n` +
+        `Step into this ${adj1} ${type} that ${verb1} the perfect blend of ${cfg.vibe}. ` +
+        `With ${featStr}${extras}, every corner of this home has been thoughtfully designed. ` +
+        `Priced at ${priceStr}, this property is a rare find in the sought-after ${location} market.\n\n` +
+        `Don't miss the opportunity to make this ${adj2} property your new home. ${cfg.closer}`;
+
+      // === VARIATION B: Feature Focus ===
+      const mlsB = `${bedFullLabel} ${titleCase(type)} — ${priceStr} | ${location}\n\n` +
+        `${bedFullLabel} / ${baths} Bath · ${sqft} sqft · ${location}\n\n` +
+        `Here's what ${bedFullLabel.toLowerCase()} ${baths === '1' ? 'bath' : baths + ' baths'} and ${sqft} sqft gets you in ${location} — and it's impressive.\n\n` +
+        `This ${type} is packed with features: ${formatFeatures(features.slice(0, 5))}. ` +
+        `${extras ? extras + ' ' : ''}` +
+        `Every detail has been carefully considered, from the flow of the floor plan to the quality of the finishes. ` +
+        `Currently ${listingVerb} at ${priceStr}.\n\n` +
+        `Ready to see it in person? ${cfg.closer}`;
+
+      // === VARIATION C: Short & Punchy ===
+      const mlsC = `📍 ${location} — ${priceStr}\n` +
+        `${bedFullLabel} | ${baths} Bath | ${sqft} sqft\n\n` +
+        `✅ ${featStr || 'Move-in ready'}\n` +
+        `${extras ? `✅ ${sellingPoints}\n` : ''}` +
+        `✅ Prime ${location} location\n\n` +
+        `This ${adj1} ${type} won't last. ${priceStr}. ${cfg.closer}`;
+
+      // === Social Captions ===
+      const hashtags = '#realestate #dreamhome #homesweethome #locationlocationlocation #newlisting #propertytour #justlisted #homesforsale';
+      const igHashtags = `#${location.replace(/[,\s]+/g, '').toLowerCase()} #realestate #dreamhome #justlisted #homesweethome`;
+
+      const socialIg = `🏡 New Listing in ${location}!\n\n` +
+        `${adj1} ${adj2} ${type}\n${bedFullLabel} 🛏️ · ${baths} 🛁 · ${sqft} sqft\n\n` +
+        `✨ ${featStr}${extras}\n\n` +
+        `💰 ${priceStr}\n\n` +
+        `📲 DM me for a private tour!\n\n` +
+        `${igHashtags}`;
+
+      const socialFb = `🏡 JUST LISTED: ${titleCase(type)} in ${location}\n\n` +
+        `${bedFullLabel} · ${baths} Bath · ${sqft} sqft · ${priceStr}\n\n` +
+        `This ${adj1} property is now ${listingAction} in one of ${location}'s most desirable areas. ` +
+        `Features include ${featStr}${extras ? `. ${sellingPoints}` : ''}.\n\n` +
+        `📞 DM or comment below to schedule a showing!\n\n` +
+        `${hashtags}`;
+
+      const socialTt = `🎬 NEW LISTING ALERT 🎬\n\n` +
+        `📍 ${location}\n💰 ${priceStr}\n🛏️ ${bedFullLabel} | 🛁 ${baths} Bath | 📐 ${sqft} sqft\n\n` +
+        `Wait until you see the ${features[0] || 'kitchen'} 😍🔥\n\n` +
+        `This ${adj1} ${type} just hit the market and it is PACKED:\n✅ ${formatFeatures(features.slice(0, 4)).replace(/ and /g, '\n✅ ')}\n\n` +
+        `Save this for your house hunt! 🏠💫\n\n` +
+        `#realestatetiktok #hometour #${location.replace(/[,\s]+/g, '').toLowerCase()}`;
+
+      // === Email ===
+      const emailSubject = `🏡 Just ${listingType === 'sale' ? 'Listed' : 'Listed for Rent'}: ${bedFullLabel} ${titleCase(type)} in ${location} — ${priceStr}`;
+
+      const emailBody = `Hi there,\n\n` +
+        `I'm excited to share a new property that just hit the ${location} market:\n\n` +
+        `━━━━━━━━━━━━━━━━━━━━━\n` +
+        `${bedFullLabel} ${titleCase(type)}\n` +
+        `${location}\n` +
+        `${priceStr} ${listingType === 'sale' ? '' : '/mo'}\n` +
+        `${bedFullLabel} · ${baths} Bath · ${sqft} sqft\n` +
+        `━━━━━━━━━━━━━━━━━━━━━\n\n` +
+        `This ${adj1} home features:\n` +
+        `• ${formatFeatures(features.slice(0, 4)).replace(/ and /g, '\n• ')}\n` +
+        `${extras ? `• ${sellingPoints}\n` : ''}` +
+        `• Prime ${location} location\n\n` +
+        `I'd love to show you around. Reply to this email or give me a call to schedule a private showing.\n\n` +
+        `Best,\nYour Real Estate Agent`;
+
+      // === SEO ===
+      const seoMeta = `${adj1} ${bedFullLabel} ${titleCase(type)} ${listingAction} in ${location} — ${priceStr}. Features ${formatFeatures(features.slice(0, 3))}. ${sqft} sqft of beautifully designed living space. Schedule a tour today.`;
+
+      const seoTitle = `${bedFullLabel} ${titleCase(type)} ${listingAction} in ${location} | ${priceStr}`;
+
+      // Fill results
+      document.getElementById('mlsA').textContent = mlsA;
+      document.getElementById('mlsB').textContent = mlsB;
+      document.getElementById('mlsC').textContent = mlsC;
+      document.getElementById('socialIg').textContent = socialIg;
+      document.getElementById('socialFb').textContent = socialFb;
+      document.getElementById('socialTt').textContent = socialTt;
+      document.getElementById('emailSubject').textContent = emailSubject;
+      document.getElementById('emailBody').textContent = emailBody;
+      document.getElementById('seoMeta').textContent = seoMeta;
+      document.getElementById('seoTitle').textContent = seoTitle;
+
+      // Show results
+      document.getElementById('toolForm').style.display = 'none';
+      document.getElementById('results').classList.add('visible');
+
+      // Scroll to results
+      document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.result-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.result-content').forEach(c => c.classList.remove('active'));
+      document.querySelector(`.result-tab[onclick*="${name}"]`).classList.add('active');
+      document.getElementById(`tab-${name}`).classList.add('active');
+    }
+
+    function copyText(id) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.add('visible');
+        setTimeout(() => toast.classList.remove('visible'), 2000);
+      }).catch(() => {
+        // Fallback
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        const toast = document.getElementById('toast');
+        toast.classList.add('visible');
+        setTimeout(() => toast.classList.remove('visible'), 2000);
+      });
+    }
+
+    // Show usage counter on load
+    document.addEventListener('DOMContentLoaded', () => {
+      const remaining = MAX_FREE - useCount;
+      if (remaining > 0) {
+        const note = document.createElement('p');
+        note.style.cssText = 'text-align:center;color:var(--text-muted);font-size:0.8rem;margin-top:12px;';
+        note.textContent = `🔓 Free trial: ${remaining} of ${MAX_FREE} listings remaining`;
+        document.querySelector('.tool-body').insertBefore(note, document.getElementById('results'));
+      }
+    });
+  </script>
+</body>
+</html>
